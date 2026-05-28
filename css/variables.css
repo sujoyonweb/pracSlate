@@ -1,0 +1,52 @@
+:root {
+  /* --- LIGHT THEME (Warm Matte Paper) --- */
+  /* Replaces harsh #ffffff with a soft, natural off-white cream */
+  --bg-color: #f8f7f4;
+  --bg-transparent: rgba(248, 247, 244, 0.85); 
+  
+  /* Replaces stark black with a soft charcoal to reduce reading fatigue */
+  --text-color: #323234; 
+  --border-color: rgba(50, 50, 52, 0.12); 
+  --muted-text: #8a8a8e;
+  
+  /* Shadows are slightly warmer to match the paper background */
+  --shadow-lift: 0 2px 5px rgba(50, 50, 52, 0.04);
+  --shadow-active: 0 4px 14px rgba(50, 50, 52, 0.12);
+  --shadow-cta: 0 8px 24px rgba(50, 50, 52, 0.2);
+
+  /* --- Typography --- */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: 'JetBrains Mono', monospace;
+
+  /* Fluid Math Typography (Scales automatically from mobile to desktop) */
+  --math-size-q: clamp(3.5rem, 8vw, 7rem);
+  --math-size-a: clamp(2.5rem, 6vw, 5rem);
+
+  /* --- Fluidity --- */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  --ease-slide: cubic-bezier(0.32, 0.72, 0, 1); /* Apple's drawer slide curve */
+  --transition-fast: 200ms var(--ease-spring);
+  --transition-medium: 400ms var(--ease-slide);
+
+  /* --- Layout --- */
+  --app-width: 800px;
+  --header-height: 64px; 
+  --app-padding: clamp(20px, 4vw, 60px); 
+}
+
+/* --- DARK THEME (Soft Slate) --- */
+[data-theme="dark"] {
+  /* Replaces pure black with a deep, matte gray to stop text bleeding/halation */
+  --bg-color: #18181a; 
+  --bg-transparent: rgba(24, 24, 26, 0.85); 
+  
+  /* Dims the text slightly so it doesn't burn into your retinas */
+  --text-color: #dfdfe4; 
+  --border-color: rgba(223, 223, 228, 0.12);
+  --muted-text: #7b7b80;
+  
+  /* Shadows are deeper to ground elements in the dark environment */
+  --shadow-lift: 0 2px 5px rgba(0, 0, 0, 0.2);
+  --shadow-active: 0 4px 14px rgba(0, 0, 0, 0.6);
+  --shadow-cta: 0 8px 24px rgba(0, 0, 0, 0.8);
+}

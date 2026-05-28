@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>pracSlate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <header id="global-header">
+      <div class="topNav">
+        <button id="menu-btn" aria-label="Open Menu">☰</button>
+        <h1>pracSlate</h1>
+      </div>
+    </header>
+
+    <div id="nav-overlay" class="hidden"></div>
+    <aside id="side-nav" class="closed">
+      <div class="nav-header">
+        <h2>Menu</h2>
+        <button id="close-nav-btn" aria-label="Close Menu">×</button>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-item active" data-target="setup-view">Calculation Practice</button>
+        <button class="nav-item" data-target="stopwatch-view">Time per Question</button>
+        </nav>
+      <div class="nav-footer">
+        <div class="theme-toggle-container" style="margin-bottom: 24px;">
+          <span>Sound Effects</span>
+          <label class="switch">
+            <input type="checkbox" id="sound-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="theme-toggle-container">
+          <span>Dark Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      
+      <section id="setup-view" class="view">
+        <h2>Calculation Practice</h2>
+        <button id="start-btn" class="btn">Start Session</button>
+      </section>
+
+      <section id="practice-view" class="view hidden">
+        
+        <div class="view-top-bar" style="justify-content: space-between;">
+          <button id="practice-back-btn" class="icon-btn" aria-label="Back">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          
+          <button id="timer-toggle-btn" class="pill-btn">15s</button>
+        </div>
+
+        <div id="timer-bar"></div>
+        <div class="math-container">
+          <div id="question-display">45² = ?</div>
+          <input type="number" id="answer-input" autocomplete="off" inputmode="numeric" autofocus>
+
+          <div id="insight-wrapper">
+            <button id="insight-bulb-btn" aria-label="Show Trick">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+              </svg>
+            </button>
+            
+            <div id="insight-card">
+              <p id="insight-text">Trick will appear here.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="skip-btn" class="btn">Skip</button>
+          <button id="next-btn" class="btn">Next</button>
+        </div>
+      </section>
+
+      <section id="stopwatch-view" class="view hidden">
+        <div class="view-top-bar">
+          <button id="stopwatch-back-btn" class="icon-btn" aria-label="Back">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          
+          <div class="session-timer-container">
+            <span class="timer-label">Session Time</span>
+            <div id="session-time-display" class="small-timer">00:00:00</div>
+          </div>
+          
+          <div style="width: 44px;"></div> </div>
+
+        <div class="stopwatch-main">
+          <div id="question-time-display" class="huge-timer">00:00<span class="ms">.00</span></div>
+        </div>
+
+        <div class="controls">
+          <button id="stopwatch-play-btn" class="icon-btn action-circle">
+            <svg id="icon-play" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="icon-pause" class="hidden" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+          <button id="stopwatch-next-btn" class="btn flex-1">Next Question</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script> 
+  <script src="js/state.js"></script>
+  <script src="js/calcPracEngine.js"></script>
+  <script src="js/insightEngine.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/stopwatch.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Register the Service Worker for Offline PWA Support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((registration) => {
+            console.log('[Service Worker] Registered with scope:', registration.scope);
+          })
+          .catch((error) => {
+            console.error('[Service Worker] Registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>

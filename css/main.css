@@ -1,0 +1,227 @@
+/* =========================================
+   1. GLOBAL RESETS & PWA SETUP
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; 
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-color); 
+  color: var(--text-color);
+  
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior-y: none;
+  /* NEW: Digital Ink Rendering (Massive eye-strain reduction) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  height: 100vh;
+  height: 100dvh; 
+  width: 100vw;
+  display: flex;
+  overflow: hidden;
+  transition: background-color 300ms ease;
+}
+
+/* =========================================
+   2. LAYOUT SECTION (Structure & Positioning)
+   ========================================= */
+
+/* Unifies the back buttons and session timers with the main controls */
+.view-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px var(--app-padding);
+}
+
+/* App Container */
+#app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* --- Header Layout Fix --- */
+#global-header {
+  position: absolute; /* Floating prevents the 60px layout jump! */
+  top: 0; 
+  left: 0;
+  width: 100%;
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top); 
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  transition: opacity 300ms ease;
+}
+
+#global-header.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topNav {
+  width: 100%;
+  max-width: var(--app-width); /* Ties the header width to the app width */
+  display: flex;
+  margin: 0 auto;
+  align-items: center;
+  padding: 0 var(--app-padding);
+}
+/* Header Container */
+header {
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top); 
+  display: flex;
+  align-items: center;
+  padding-left: var(--app-padding);
+  padding-right: var(--app-padding);
+  z-index: 10;
+}
+
+/* Main Area */
+main {
+  flex: 1;
+  position: relative;
+  padding-bottom: env(safe-area-inset-bottom); 
+}
+
+/* View Layers */
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Setup View Layout */
+#setup-view {
+  padding: 40px var(--app-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+}
+
+/* Category Grid Layout */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+  gap: 16px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: var(--app-width); /* Expands the grid to 800px */
+}
+
+/* Practice View Layout */
+#practice-view {
+  justify-content: space-between;
+}
+
+.math-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  padding: var(--app-padding);
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto; 
+}
+
+/* Stopwatch View Layout */
+#stopwatch-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.stopwatch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--app-padding);
+}
+
+.session-timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stopwatch-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* =========================================
+   3. SIDE NAVIGATION LAYOUT (Drawers & Overlays)
+   ========================================= */
+
+#nav-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 90;
+}
+
+#side-nav {
+  position: absolute;
+  top: 0; left: 0;
+  width: 85%;
+  max-width: 340px;
+  height: 100%;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+
+.nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--app-padding);
+}
+
+.nav-links {
+  flex: 1; 
+  display: flex; 
+  flex-direction: column;
+  padding: 20px 10px; 
+  gap: 8px;
+}
+
+.nav-footer {
+  padding: 30px var(--app-padding);
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
+}
+
+.theme-toggle-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+

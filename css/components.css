@@ -1,0 +1,564 @@
+/* =========================================
+   1. BUTTON COMPONENTS
+   ========================================= */
+.btn {
+  padding: 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 16px; 
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  
+  transition: transform var(--transition-fast), 
+              background-color var(--transition-fast), 
+              color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              border-color var(--transition-fast);
+              
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn:active {
+  transform: scale(0.95);
+  box-shadow: none;
+}
+
+/* Active State for Category Buttons */
+.btn.active-category {
+  background: var(--text-color);
+  color: var(--bg-color);
+  border-color: var(--text-color);
+  box-shadow: var(--shadow-active); 
+}
+
+/* Primary Call to Action Button */
+#start-btn {
+  background: var(--text-color);
+  color: var(--bg-color);
+  width: 100%;
+  max-width: var(--app-width); /* Matches the 800px grid width */
+  padding: 20px;
+  font-size: 1.15rem;
+  border-radius: 18px;
+  border: none;
+  box-shadow: var(--shadow-cta);
+}
+
+#start-btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+/* Control Buttons (Skip/Next) */
+.controls .btn {
+  flex: 1;
+  padding: 22px;
+  border-radius: 18px;
+  border: none;
+  background: rgba(128,128,128,0.1); 
+}
+
+#next-btn {
+  background: var(--text-color);
+  color: var(--bg-color);
+  box-shadow: var(--shadow-active);
+}
+
+/* Icon Buttons */
+#menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  margin-right: 24px;
+  color: var(--text-color);
+}
+
+#close-nav-btn {
+  background: none; 
+  border: none; 
+  font-size: 2rem;
+  color: var(--text-color); 
+  cursor: pointer;
+}
+
+/* =========================================
+   2. TYPOGRAPHY COMPONENTS
+   ========================================= */
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+#setup-view h2 {
+  font-size: clamp(1.4rem, 4vw, 2rem); 
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: -0.5px;
+  width: 100%;
+  max-width: var(--app-width); /* Matches the 800px grid width */
+}
+
+.nav-header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.theme-toggle-container {
+  font-weight: 600;
+}
+
+#question-display {
+  font-family: var(--font-math);
+  font-size: var(--math-size-q); 
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   3. INPUTS & WIDGETS
+   ========================================= */
+#answer-input {
+  font-family: var(--font-math);
+  font-size: var(--math-size-a); 
+  text-align: center;
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 80%;
+  max-width: 500px;
+  color: var(--text-color);
+  caret-color: var(--text-color);
+}
+/* Erase the browser's default number arrows (spinners) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#timer-bar {
+  height: 6px;
+  background-color: var(--text-color);
+  width: 100%;
+  transform-origin: left;
+}
+
+/* =========================================
+   4. NAVIGATION COMPONENTS
+   ========================================= */
+.nav-item {
+  text-align: left; 
+  padding: 18px 24px; 
+  font-size: 1.05rem;
+  font-weight: 600; 
+  background: transparent; 
+  border: none;
+  border-radius: 14px; 
+  color: var(--text-color); 
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.nav-item.active { 
+  background: var(--text-color); 
+  color: var(--bg-color); 
+}
+
+/* Navigation Cosmetic Separators */
+header { border-bottom: 1px solid var(--border-color); }
+.nav-header { border-bottom: 1px solid var(--border-color); }
+.nav-footer { border-top: 1px solid var(--border-color); }
+
+/* Navigation Surface Styles (Frosted Glass & Dimming) */
+.view {
+  background-color: var(--bg-color);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.view.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.99); 
+}
+
+#nav-overlay {
+  background: rgba(0, 0, 0, 0.3); 
+  backdrop-filter: blur(4px); 
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+
+#nav-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#side-nav {
+  background: var(--bg-transparent);
+  backdrop-filter: saturate(180%) blur(25px);
+  -webkit-backdrop-filter: saturate(180%) blur(25px);
+  transform: translateX(0);
+  transition: transform var(--transition-medium);
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+#side-nav.closed {
+  transform: translateX(-100%);
+  box-shadow: none;
+}
+
+/* =========================================
+   5. iOS TOGGLE SWITCH
+   ========================================= */
+.switch {
+  position: relative; 
+  display: inline-block; 
+  width: 52px; 
+  height: 30px;
+}
+
+.switch input { 
+  opacity: 0; 
+  width: 0; 
+  height: 0; 
+}
+
+.slider {
+  position: absolute; 
+  cursor: pointer; 
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--border-color);
+  transition: 0.3s var(--ease-spring);
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute; 
+  content: "";
+  height: 26px; 
+  width: 26px; 
+  left: 2px; 
+  bottom: 2px;
+  background-color: #ffffff; 
+  transition: 0.3s var(--ease-spring);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider { background-color: #34c759; }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* --- Stopwatch Typography --- */
+.small-timer {
+  font-family: var(--font-math);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  letter-spacing: 1px;
+}
+
+.timer-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--border-color); /* Acts as a muted color */
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.huge-timer {
+  font-family: var(--font-math);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  color: var(--text-color);
+  font-variant-numeric: tabular-nums; /* Prevents numbers from jumping horizontally */
+}
+
+.huge-timer .ms {
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: #888888; /* Subtle gray for milliseconds */
+}
+
+/* --- Specific Stopwatch Buttons --- */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.outline-btn {
+  border: 2px solid var(--border-color);
+  border-radius: 18px;
+  padding: 20px;
+  flex: 0 0 auto; /* Prevents it from stretching */
+}
+
+/* Hides the global header seamlessly */
+#global-header {
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+#global-header.hidden {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute; /* Removes it from document flow so the app shifts up */
+}
+
+/* The Premium Play/Pause Circle */
+.action-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--text-color);
+  color: var(--bg-color);
+  flex: 0 0 auto;
+  box-shadow: var(--shadow-active);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.action-circle:active {
+  transform: scale(0.92);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Top bar to hold back buttons */
+.view-top-bar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px var(--app-padding);
+}
+
+/* Icon Buttons (Back arrows, Play/Pause) */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  transition: transform var(--transition-fast);
+}
+
+.icon-btn:active {
+  transform: scale(0.90);
+}
+
+
+/* =========================================
+   STOPWATCH CONTROLS HIERARCHY
+   ========================================= */
+
+/* 1. Primary Action: The Next Button */
+#stopwatch-next-btn {
+  background: var(--text-color);
+  color: var(--bg-color);
+  box-shadow: var(--shadow-active);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+#stopwatch-next-btn:active {
+  transform: scale(0.96);
+  background: #3a3a3c;
+}
+
+/* 2. Secondary Action: The Play/Pause Circle */
+.action-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: transparent; /* Subtle instead of solid */
+  border: 2px solid var(--border-color); /* Premium outline */
+  color: var(--text-color);
+  flex: 0 0 auto;
+  box-shadow: none; 
+  position: relative; /* Required for the icon animation below */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.action-circle:active {
+  transform: scale(0.92);
+  background: rgba(128, 128, 128, 0.1); /* Subtle gray flash on press */
+}
+/* =========================================
+   DYNAMIC ICON ANIMATIONS --- Very Very Good Animation
+   ========================================= */
+.action-circle svg {
+  position: absolute;
+  transition: transform 0.3s var(--ease-spring), opacity 0.2s ease;
+}
+
+/* When the icon is told to hide, it shrinks and rotates away */
+.action-circle svg.hidden {
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  pointer-events: none; /* Prevents ghost clicks */
+}
+
+/* When the icon is active, it springs into full size */
+.action-circle svg:not(.hidden) {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* =========================================
+   PRACTICE TIMER TOGGLE PILL
+   ========================================= */
+.pill-btn {
+  background: rgba(128, 128, 128, 0.1); 
+  border: none;
+  color: var(--text-color);
+  padding: 0 18px; /* Adjusted for fixed height */
+  border-radius: 20px;
+  font-weight: 700;
+  font-family: var(--font-math);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  
+  user-select: none;
+  -webkit-user-select: none;
+  
+  /* NEW: Locks the size and centers content */
+  min-width: 72px; 
+  height: 36px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pill-btn:active {
+  transform: scale(0.92);
+  background: rgba(128, 128, 128, 0.2);
+}
+
+#timer-bar {
+  transition: opacity 0.3s ease;
+}
+/* =========================================
+   INSIGHT BULB UI
+   ========================================= */
+#insight-wrapper {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 400px; /* Keeps the text readable */
+  position: relative;
+}
+
+/* The Muted Bulb Icon */
+#insight-bulb-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-text);
+  opacity: 0.5; /* Barely visible so it doesn't distract */
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  transition: opacity var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+#insight-bulb-btn:active {
+  transform: scale(0.9);
+}
+
+/* Glow when active */
+#insight-wrapper.active #insight-bulb-btn {
+  opacity: 1;
+  color: var(--text-color);
+  background: var(--shadow-lift);
+}
+
+/* The Frosted Glass Trick Card */
+#insight-card {
+  margin-top: 10px;
+  width: 100%;
+  background: var(--bg-transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-active);
+  text-align: center;
+  
+  /* Start collapsed and invisible */
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  padding: 0 20px;
+  border: none;
+  transition: all var(--transition-medium);
+}
+
+/* Slide down and fade in */
+#insight-wrapper.active #insight-card {
+  opacity: 1;
+  max-height: 250px; /* Slightly increased for better reading */
+  transform: translateY(0);
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  overflow-y: auto; /* Allows scrolling when text is too long */
+}
+/* =========================================
+   HIDE SCROLLBARS (Invisible UI)
+   ========================================= */
+#insight-card::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+#insight-card {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+#insight-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-color);
+  font-family: var(--font-ui);
+}
+
+/* =========================================
+   PAPER GRAIN TEXTURE (Eye Strain Reduction)
+   ========================================= */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; /* Ensures the texture doesn't block your clicks */
+  z-index: 9999; /* Keeps the texture on top of everything */
+  
+  /* Generates a mathematical SVG noise pattern without needing an image file */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  
+  opacity: 0.04; /* Microscopic visibility for Light Mode */
+}
+
+/* Reduces the texture intensity for Dark Mode so it doesn't look like static */
+[data-theme="dark"] body::after {
+  opacity: 0.02; 
+}
