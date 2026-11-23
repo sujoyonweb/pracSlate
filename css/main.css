@@ -111,21 +111,29 @@ main {
 
 /* Setup View Layout */
 #setup-view {
-  padding: 40px var(--app-padding);
+  padding: calc(var(--header-height) + env(safe-area-inset-top) + 24px) var(--app-padding) 40px;
   display: flex;
   flex-direction: column;
-  align-items: center; 
-  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.setup-content {
+  width: 100%;
+  max-width: var(--app-width);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Category Grid Layout */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
-  gap: 16px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
   width: 100%;
-  max-width: var(--app-width); /* Expands the grid to 800px */
+  max-width: var(--app-width);
 }
 
 /* Practice View Layout */

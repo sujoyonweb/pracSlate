@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pracslate-v1';
+const CACHE_NAME = 'pracslate-v1.0.1';
 
 // We map out every single file from your screenshot
 const APP_ASSETS = [
